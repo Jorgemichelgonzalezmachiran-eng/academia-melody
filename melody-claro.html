@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melody — Escuela de Música | Piano, Guitarra y Solfeo</title>
+<meta name="description" content="Escuela de música online y presencial. Piano, guitarra y solfeo en español, para niños y adultos de todos los niveles. Reserva tu clase de prueba.">
+<meta property="og:title" content="Melody — Escuela de Música">
+<meta property="og:description" content="Piano, guitarra y solfeo para todas las edades. Clases en español, online y presencial.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS — claro · editorial · oro rosa ===== */
+:root{
+  --bg:#FBF8F6;
+  --paper:#FFFFFF;
+  --ink:#191416;
+  --ink-soft:#6E6166;
+  --rose:#B76E79;
+  --rose-deep:#9C5462;
+  --rose-soft:#EAD2D5;
+  --rose-tint:#F6EBEC;
+  --line:#ECE2E0;
+  --radius:14px;
+  --radius-lg:26px;
+  --shadow-s:0 4px 18px rgba(120,80,90,.06);
+  --shadow-m:0 18px 50px rgba(120,80,90,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1160px;
+  --fs-hero:clamp(3.2rem,9vw,7.5rem);
+  --fs-h2:clamp(2.2rem,5vw,4rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.04;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose-deep)}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--rose)}
+em.it{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;color:var(--rose-deep)}
+::selection{background:var(--rose);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--rose-soft);border-radius:20px;border:2px solid var(--bg)}
+
+/* ===== BOTONES ===== */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Inter';font-weight:600;font-size:.98rem;
+  padding:16px 32px;border-radius:100px;cursor:pointer;border:1px solid transparent;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .35s,color .35s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--rose-deep);transform:translateY(-3px);box-shadow:0 14px 30px rgba(156,84,98,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose-deep);transform:translateY(-3px)}
+
+/* ===== NAV ===== */
+header.nav{position:fixed;top:0;left:0;width:100%;z-index:200;transition:.45s var(--ease)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:24px 28px;transition:.45s var(--ease)}
+header.nav.scrolled{background:rgba(251,248,246,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.nav.scrolled .nav-inner{padding:14px 28px}
+.logo{font-family:'Cormorant Garamond';font-weight:700;font-size:1.7rem;display:flex;align-items:center;gap:10px;letter-spacing:.01em}
+.logo .mark{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rose);display:grid;place-items:center;color:var(--rose-deep);font-size:1rem}
+.nav-links{display:flex;align-items:center;gap:38px}
+.nav-links a.link{font-weight:500;font-size:.92rem;color:var(--ink-soft);transition:color .25s}
+.nav-links a.link:hover{color:var(--rose-deep)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px;padding:6px}
+.nav-toggle span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:140px 0 80px}
+.hero-orb{position:absolute;border-radius:50%;z-index:0;filter:blur(8px)}
+.orb-1{width:520px;height:520px;background:radial-gradient(circle,var(--rose-soft),transparent 68%);top:-60px;right:-100px;opacity:.7}
+.orb-2{width:360px;height:360px;background:radial-gradient(circle,var(--rose-tint),transparent 70%);bottom:-80px;left:-60px}
+.float-note{position:absolute;font-size:2rem;color:var(--rose);opacity:.4;z-index:1;will-change:transform}
+.hero .wrap{position:relative;z-index:3;width:100%}
+.hero h1{font-size:var(--fs-hero);font-weight:600;margin:22px 0 8px}
+.hero h1 .l2{display:block;padding-left:.6em}
+.hero-sub{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;margin-top:30px}
+.hero-sub p{font-size:1.18rem;color:var(--ink-soft);max-width:420px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.hero-foot{margin-top:60px;display:flex;gap:36px;flex-wrap:wrap;align-items:center;color:var(--ink-soft);font-size:.92rem}
+.hero-foot b{color:var(--ink);font-weight:600}
+.hero-foot .sep{width:1px;height:18px;background:var(--line)}
+
+/* ===== MARQUEE ===== */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap;background:var(--paper)}
+.marquee-track{display:inline-flex;animation:scroll-x 30s linear infinite;font-family:'Cormorant Garamond';font-size:1.7rem;font-style:italic;color:var(--ink)}
+.marquee-track b{color:var(--rose);margin:0 26px;font-style:normal}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== SECTION ===== */
+.section{padding:130px 0;position:relative}
+.section.paper{background:var(--paper)}
+.section-head{max-width:660px;margin-bottom:64px}
+.section-head.center{margin:0 auto 64px;text-align:center}
+.section-head h2{font-size:var(--fs-h2);margin:18px 0 18px;font-weight:600}
+.section-head p{font-size:1.12rem;color:var(--ink-soft)}
+
+/* ===== SOBRE ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-photo{aspect-ratio:4/5;border-radius:var(--radius-lg);background:linear-gradient(150deg,var(--rose-soft),var(--rose-tint));position:relative;overflow:hidden;box-shadow:var(--shadow-m);display:grid;place-items:center}
+.about-photo .ph{background:rgba(255,255,255,.8);color:var(--rose-deep);padding:11px 20px;border-radius:100px;font-weight:600;font-size:.85rem}
+.about-photo .qnote{position:absolute;font-family:'Cormorant Garamond';font-size:9rem;color:rgba(255,255,255,.6);top:-10px;left:24px;line-height:1}
+.about-text h2{font-size:var(--fs-h2);margin:18px 0 22px;font-weight:600}
+.about-text p{font-size:1.1rem;color:var(--ink-soft);margin-bottom:18px}
+.about-text .pull{font-family:'Cormorant Garamond';font-style:italic;font-size:1.5rem;color:var(--ink);border-left:2px solid var(--rose);padding-left:22px;margin:26px 0}
+
+/* ===== DISCIPLINAS ===== */
+.disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--paper)}
+.disc-card{padding:50px 40px;border-right:1px solid var(--line);transition:background .4s var(--ease);position:relative}
+.disc-card:last-child{border-right:none}
+.disc-card:hover{background:var(--rose-tint)}
+.disc-num{font-family:'Cormorant Garamond';font-size:1rem;color:var(--rose);letter-spacing:.1em}
+.disc-card h3{font-size:2.2rem;font-weight:600;margin:28px 0 6px}
+.disc-card .who{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;display:block;margin-bottom:16px}
+.disc-card p{color:var(--ink-soft);font-size:1rem}
+.disc-card .ico{font-size:2.4rem;margin-top:30px}
+
+/* ===== PASOS ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.step{position:relative}
+.step .num{font-family:'Cormorant Garamond';font-size:1rem;color:var(--rose-deep);font-weight:600;letter-spacing:.08em;padding-bottom:18px;border-bottom:1px solid var(--line);display:block;margin-bottom:20px}
+.step h3{font-size:1.5rem;font-weight:600;margin-bottom:10px}
+.step p{color:var(--ink-soft);font-size:.98rem}
+
+/* ===== PLANES ===== */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:34px 28px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.plan:hover{transform:translateY(-8px);box-shadow:var(--shadow-m);border-color:var(--rose-soft)}
+.plan.featured{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan .ptag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:18px;display:block}
+.plan.featured .ptag{color:var(--rose-soft)}
+.plan .ptitle{font-family:'Cormorant Garamond';font-size:1.7rem;font-weight:600;margin-bottom:8px}
+.plan .price{font-family:'Cormorant Garamond';font-size:2.1rem;font-weight:600;color:var(--rose-deep);margin-bottom:6px}
+.plan.featured .price{color:var(--rose-soft)}
+.plan .price small{font-family:'Inter';font-size:.82rem;font-weight:500;color:var(--ink-soft)}
+.plan.featured .price small{color:rgba(255,255,255,.6)}
+.plan ul{list-style:none;margin:20px 0 26px;flex:1}
+.plan ul li{padding:8px 0 8px 24px;position:relative;font-size:.95rem;color:var(--ink-soft)}
+.plan.featured ul li{color:rgba(255,255,255,.8)}
+.plan ul li::before{content:"♪";position:absolute;left:0;color:var(--rose)}
+.plan .btn{width:100%;justify-content:center;margin-top:auto}
+.plan.featured .btn-primary{background:#fff;color:var(--ink)}
+.plan.featured .btn-primary:hover{background:var(--rose-soft)}
+
+/* ===== IMAN ===== */
+.magnet{border:1px solid var(--rose-soft);background:var(--rose-tint);border-radius:var(--radius-lg);padding:64px;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.magnet h2{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-bottom:16px}
+.magnet p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:8px}
+.lead-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.lead-form input{flex:1;min-width:200px;padding:16px 22px;border-radius:100px;border:1px solid var(--line);font-family:'Inter';font-size:1rem;background:var(--paper)}
+.lead-form input:focus{outline:none;border-color:var(--rose)}
+.magnet .gift{font-size:7rem;text-align:center;opacity:.85}
+.form-msg{margin-top:16px;font-weight:600;color:var(--rose-deep);display:none}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Cormorant Garamond';font-size:1.6rem;font-weight:600;color:var(--ink);transition:color .3s}
+.faq-q:hover{color:var(--rose-deep)}
+.faq-q .plus{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem;color:var(--rose-deep);transition:transform .35s var(--ease),background .35s,color .35s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--rose);color:#fff;border-color:var(--rose)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{padding:0 0 28px;color:var(--ink-soft);font-size:1.02rem}
+
+/* ===== CTA ===== */
+.cta{text-align:center;padding:150px 24px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.cta .float-note{color:var(--rose-soft);opacity:.5}
+.cta h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:600;margin-bottom:22px;position:relative;z-index:2}
+.cta p{color:rgba(255,255,255,.7);font-size:1.15rem;max-width:520px;margin:0 auto 40px;position:relative;z-index:2}
+.cta .hero-cta{justify-content:center;position:relative;z-index:2}
+.cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.cta .btn-ghost:hover{border-color:var(--rose-soft);color:var(--rose-soft)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg);padding:70px 0 36px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:44px;margin-bottom:46px}
+.foot-grid h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:20px}
+.foot-grid a,.foot-grid p{color:var(--ink-soft);display:block;margin-bottom:11px;font-size:.95rem;transition:color .25s}
+.foot-grid a:hover{color:var(--rose-deep)}
+.foot-logo{font-family:'Cormorant Garamond';font-size:2rem;font-weight:700;margin-bottom:12px}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--ink-soft)}
+.ph{background:var(--rose-tint);color:var(--rose-deep);padding:1px 8px;border-radius:5px;font-weight:600;font-size:.92em}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .about{grid-template-columns:1fr;gap:40px}
+  .disc-grid{grid-template-columns:1fr}
+  .disc-card{border-right:none;border-bottom:1px solid var(--line)}
+  .disc-card:last-child{border-bottom:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .magnet{grid-template-columns:1fr;padding:44px}.magnet .gift{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;background:var(--paper);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:var(--shadow-m)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-toggle{display:flex;z-index:201}
+  .nav-toggle.x span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav-toggle.x span:nth-child(2){opacity:0}
+  .nav-toggle.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .steps,.plans{grid-template-columns:1fr}
+  .section{padding:84px 0}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.float-note{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="logo"><span class="mark">♪</span> Melody</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre" class="link">Sobre mí</a>
+      <a href="#disciplinas" class="link">Disciplinas</a>
+      <a href="#camino" class="link">Cómo funciona</a>
+      <a href="#planes" class="link">Modalidades</a>
+      <a href="#contacto" class="btn btn-primary">Clase de prueba</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <span class="float-note" style="top:22%;left:8%">♪</span>
+  <span class="float-note" style="top:30%;right:12%">♬</span>
+  <span class="float-note" style="bottom:20%;left:16%">♩</span>
+  <div class="wrap">
+    <span class="eyebrow">Escuela de música · Piano · Guitarra · Solfeo</span>
+    <h1>Aprende música<span class="l2">a <em class="it">tu ritmo</em></span></h1>
+    <div class="hero-sub">
+      <p>Clases en español, online y presenciales, para niños y adultos de cualquier nivel. Toca desde la primera clase.</p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Reserva tu clase de prueba</a>
+        <a href="#disciplinas" class="btn btn-ghost">Ver disciplinas</a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span><b>Para todas las edades</b></span><span class="sep"></span>
+      <span><b>Online por Zoom</b> · y presencial</span><span class="sep"></span>
+      <span><b>100% en español</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- SOBRE -->
+<section class="section paper" id="sobre">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-photo reveal">
+        <span class="qnote">&ldquo;</span>
+        <span class="ph">📷 Tu foto aquí</span>
+      </div>
+      <div class="about-text reveal d1">
+        <span class="eyebrow">Sobre mí</span>
+        <h2>Hola, soy <span class="ph">[NOMBRE]</span></h2>
+        <p>Soy la profesora detrás de Melody. Enseño piano, guitarra y solfeo con un objetivo claro: que toques desde el primer día y que las clases sean lo mejor de tu semana.</p>
+        <p class="pull">"La música no es para unos pocos. Es para cualquiera que se atreva a empezar."</p>
+        <p>Cada plan se adapta a ti: a tu edad, tu nivel y la música que te emociona. Sin presiones ni exámenes que asusten.</p>
+        <a href="#contacto" class="btn btn-primary" style="margin-top:10px">Cuéntame qué quieres tocar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section class="section" id="disciplinas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Qué puedes aprender</span>
+      <h2>Tres caminos, una misma pasión</h2>
+      <p>Elige por dónde empezar. Muchos alumnos combinan su instrumento con solfeo para avanzar el doble de rápido.</p>
+    </div>
+    <div class="disc-grid reveal">
+      <div class="disc-card">
+        <span class="disc-num">01 — Favorito</span>
+        <h3>Piano</h3>
+        <span class="who">Niños y adultos · todos los niveles</span>
+        <p>Desde tus primeras notas hasta tus piezas favoritas. Postura, lectura, técnica y repertorio que disfrutarás.</p>
+        <div class="ico">🎹</div>
+      </div>
+      <div class="disc-card">
+        <span class="disc-num">02</span>
+        <h3>Guitarra</h3>
+        <span class="who">Niños y adultos · todos los niveles</span>
+        <p>Acordes, ritmos y tus primeras canciones desde el inicio. Acústica o eléctrica, a tu gusto.</p>
+        <div class="ico">🎸</div>
+      </div>
+      <div class="disc-card">
+        <span class="disc-num">03</span>
+        <h3>Solfeo</h3>
+        <span class="who">La base de todo músico</span>
+        <p>Lectura, teoría, ritmo y oído. El cimiento que hace que el piano y la guitarra te resulten mucho más fáciles.</p>
+        <div class="ico">🎼</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINO -->
+<section class="section paper" id="camino">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Cómo funciona</span>
+      <h2>Tu primera clase, paso a paso</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="num">Paso 01</span><h3>Reserva tu prueba</h3><p>Pídela sin compromiso y cuéntame qué quieres aprender.</p></div>
+      <div class="step reveal d1"><span class="num">Paso 02</span><h3>Nos conocemos</h3><p>Vemos tu nivel y tus gustos para armar un plan a tu medida.</p></div>
+      <div class="step reveal d2"><span class="num">Paso 03</span><h3>Empiezas a tocar</h3><p>Desde el primer día pones las manos en el instrumento.</p></div>
+      <div class="step reveal d3"><span class="num">Paso 04</span><h3>Avanzas con gusto</h3><p>Clase a clase sumas piezas, técnica y confianza. A tu ritmo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="section" id="planes">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Modalidades</span>
+      <h2>Elige cómo aprender</h2>
+      <p>Paga por bono de clases o por clase suelta. Stripe, PayPal o transferencia.</p>
+    </div>
+    <div class="plans">
+      <div class="plan featured reveal">
+        <span class="ptag">Empieza aquí</span>
+        <div class="ptitle">Clase de prueba</div>
+        <div class="price"><span class="ph">[PRECIO]</span></div>
+        <ul><li>Conoces a tu profe</li><li>Vemos tu nivel</li><li>Tocas desde el día 1</li><li>Sin compromiso</li></ul>
+        <a href="#contacto" class="btn btn-primary">Reservar</a>
+      </div>
+      <div class="plan reveal d1">
+        <span class="ptag">1 a 1 · Online</span>
+        <div class="ptitle">Individual</div>
+        <div class="price"><span class="ph">[PRECIO]</span> <small>/ clase</small></div>
+        <ul><li>Por Zoom, en español</li><li>100% personalizada</li><li>Horario flexible</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+      <div class="plan reveal d2">
+        <span class="ptag">1 a 1 · Presencial</span>
+        <div class="ptitle">Presencial</div>
+        <div class="price"><span class="ph">[PRECIO]</span> <small>/ clase</small></div>
+        <ul><li>Opción premium</li><li>Cara a cara</li><li>Zona <span class="ph">[CIUDAD]</span></li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+      <div class="plan reveal d3">
+        <span class="ptag">En grupo · Online</span>
+        <div class="ptitle">Grupal</div>
+        <div class="price"><span class="ph">[PRECIO]</span> <small>/ mes</small></div>
+        <ul><li>Aprende acompañado</li><li>Más económica</li><li>Ambiente motivador</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:30px;color:var(--ink-soft);font-size:.95rem">Próximamente: <em class="it">curso grabado autoguiado</em> para aprender cuando quieras.</p>
+  </div>
+</section>
+
+<!-- IMAN -->
+<section class="section paper" id="regalo">
+  <div class="wrap">
+    <div class="magnet reveal">
+      <div>
+        <span class="eyebrow">Regalo gratis</span>
+        <h2>Tu primera mini lección de solfeo</h2>
+        <p>Déjame tu email y te envío una mini lección en PDF para leer tus primeras notas hoy mismo.</p>
+        <p style="opacity:.75;font-size:.95rem">Sin spam. Solo música y novedades de las clases.</p>
+        <form class="lead-form" id="leadForm">
+          <input type="email" placeholder="tu@email.com" required aria-label="Tu email">
+          <button type="submit" class="btn btn-primary">Quiero mi lección</button>
+        </form>
+        <p class="form-msg" id="formMsg">¡Gracias! 🎵 Revisa tu correo en breve. (Demo — conecta tu herramienta de email real)</p>
+      </div>
+      <div class="gift">🎼</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Dudas frecuentes</span>
+      <h2>Lo que más me preguntan</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q">¿Necesito tener un instrumento para empezar? <span class="plus">+</span></button><div class="faq-a"><p>Para piano y guitarra es ideal tener tu instrumento (o un teclado para empezar). En la clase de prueba lo vemos juntos y te aconsejo qué conseguir según tu presupuesto. Para solfeo no necesitas nada.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Cómo son las clases online? <span class="plus">+</span></button><div class="faq-a"><p>En vivo por Zoom, uno a uno o en grupo, en español. Ves y oyes todo en directo, igual que una clase presencial pero desde casa.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Sirve para niños y también para adultos? <span class="plus">+</span></button><div class="faq-a"><p>Sí. Adapto cada clase a la edad y el nivel del alumno, desde peques que empiezan hasta adultos que retoman o quieren mejorar.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Cómo se paga? <span class="plus">+</span></button><div class="faq-a"><p>Por bono de clases o por clase suelta, mediante Stripe, PayPal o transferencia. Lo vemos en la clase de prueba.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Nunca he tocado nada, ¿es muy tarde? <span class="plus">+</span></button><div class="faq-a"><p>Para nada. La mayoría de adultos empieza desde cero y a su ritmo. El único requisito son las ganas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contacto">
+  <span class="float-note" style="top:18%;left:14%">♪</span>
+  <span class="float-note" style="bottom:22%;right:16%">♬</span>
+  <div class="wrap reveal">
+    <span class="eyebrow" style="justify-content:center;display:inline-flex;color:var(--rose-soft)">Empieza hoy</span>
+    <h2>¿Listo para tocar tu <em class="it" style="color:var(--rose-soft)">primera pieza</em>?</h2>
+    <p>Reserva tu clase de prueba y descubre lo gratificante que es hacer música contigo al mando.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/[WHATSAPP]" class="btn btn-primary" style="background:#fff;color:var(--ink)">Escríbeme por WhatsApp</a>
+      <a href="mailto:[EMAIL]" class="btn btn-ghost">Enviar un email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">♪ Melody</div>
+        <p>Escuela de música online y presencial. Piano, guitarra y solfeo en español, para todas las edades.</p>
+      </div>
+      <div>
+        <h4>Explora</h4>
+        <a href="#sobre">Sobre mí</a><a href="#disciplinas">Disciplinas</a><a href="#camino">Cómo funciona</a><a href="#planes">Modalidades</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:[EMAIL]"><span class="ph">[EMAIL]</span></a>
+        <a href="https://wa.me/[WHATSAPP]">WhatsApp · <span class="ph">[NÚMERO]</span></a>
+        <a href="https://instagram.com/[INSTAGRAM]">Instagram <span class="ph">@melody</span></a>
+        <a href="https://t.me/[TELEGRAM]">Canal de Telegram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Melody — Escuela de Música. Todos los derechos reservados.</span>
+      <span>Hecho con ♪ para los que aman la música</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Nav scroll */
+const nav=document.getElementById('nav');
+const onNav=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+addEventListener('scroll',onNav,{passive:true});onNav();
+/* Mobile menu */
+const tg=document.getElementById('navToggle'),lk=document.getElementById('navLinks');
+tg.addEventListener('click',()=>{lk.classList.toggle('open');tg.classList.toggle('x')});
+lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');tg.classList.remove('x')}));
+/* Marquee */
+(()=>{const t='Piano <b>♪</b> Guitarra <b>♪</b> Solfeo <b>♪</b> Lectura musical <b>♪</b> Teoría <b>♪</b> Ritmo <b>♪</b> Oído <b>♪</b> ';
+document.getElementById('marquee').innerHTML='<span>'+t.repeat(2)+'</span><span>'+t.repeat(2)+'</span>';})();
+/* Reveal */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* Parallax floating notes (single rAF) */
+const notes=[...document.querySelectorAll('.float-note')];let ticking=false;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{const y=scrollY;notes.forEach((n,i)=>{n.style.transform=`translateY(${y*(0.05+i*0.015)}px)`});ticking=false});ticking=true}},{passive:true});
+}
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const it=q.parentElement,a=q.nextElementSibling,op=it.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null});if(!op){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}})});
+/* Form */
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();document.getElementById('formMsg').style.display='block'});
+/* Year */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

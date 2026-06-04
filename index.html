@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melody — Escuela de Música | Piano, Guitarra y Solfeo</title>
+<meta name="description" content="Escuela de música online y presencial. Aprende piano, guitarra y solfeo en español, a tu ritmo, con clases para niños y adultos de todos los niveles. Reserva tu clase de prueba.">
+<meta property="og:title" content="Melody — Escuela de Música">
+<meta property="og:description" content="Piano, guitarra y solfeo para todas las edades. Clases en español, online y presencial.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicSchool",
+  "name": "Melody — Escuela de Música",
+  "description": "Escuela de música online y presencial. Piano, guitarra y solfeo en español para niños y adultos de todos los niveles.",
+  "image": "https://example.com/melody-og.jpg",
+  "url": "https://example.com",
+  "telephone": "+18639697355",
+  "email": "academiamelody1987@gmail.com",
+  "priceRange": "$$",
+  "address": {"@type": "PostalAddress", "addressLocality": "Winter Haven", "addressRegion": "FL", "addressCountry": "US"},
+  "areaServed": ["Winter Haven, FL", "Clases online para la comunidad hispana"],
+  "sameAs": ["https://instagram.com/dayanamachiran", "https://t.me/+18639697355"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Clases de música",
+    "itemListElement": [
+      {"@type": "Course", "name": "Piano", "description": "Clases de piano para niños y adultos, todos los niveles."},
+      {"@type": "Course", "name": "Guitarra", "description": "Clases de guitarra acústica o eléctrica para todos los niveles."},
+      {"@type": "Course", "name": "Solfeo", "description": "Lectura musical, teoría, ritmo y educación del oído."}
+    ]
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (rosa intenso · blanco · negro) ============ */
+:root{
+  --bg:#0A0708;
+  --bg-2:#120D10;
+  --surface:#181216;
+  --surface-2:#231A1F;
+  --ink:#FFFFFF;
+  --ink-soft:#B7AAB0;
+  --gold:#FF4D8A;
+  --gold-soft:#FF9CC0;
+  --gold-deep:#C71E5B;
+  --primary:#FF4D8A;
+  --border:rgba(255,77,138,.26);
+  --border-soft:rgba(255,255,255,.09);
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow-m:0 18px 44px rgba(0,0,0,.5);
+  --shadow-l:0 30px 70px rgba(0,0,0,.6);
+  --glow:0 0 32px rgba(255,77,138,.40);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1180px;
+  --fs-hero:clamp(2.8rem,8vw,6.4rem);
+  --fs-h2:clamp(2rem,4.6vw,3.6rem);
+  --fs-h3:clamp(1.3rem,2.4vw,1.7rem);
+  --fs-lead:clamp(1.04rem,1.5vw,1.28rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.gold{color:var(--gold)}
+em.it{font-family:'Playfair Display';font-style:italic;color:var(--gold)}
+::selection{background:var(--gold);color:#000}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-deep);border-radius:20px;border:3px solid var(--bg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+
+/* ============ GRANO + GLOW DE CURSOR ============ */
+.grain{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:60;
+  background:radial-gradient(circle,rgba(255,77,138,.12),transparent 62%);transform:translate(-50%,-50%);
+  opacity:0;transition:opacity .5s ease;will-change:transform;mix-blend-mode:screen}
+
+/* ============ FONDO · HOJAS DE SOLFEO ROTAS ============ */
+.sheet-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sheet-bg .frag{position:absolute;background:url(assets/foto-3.jpg) center/cover no-repeat;
+  filter:grayscale(1) brightness(1.8) contrast(1.05);mix-blend-mode:screen;opacity:.16;
+  box-shadow:0 26px 54px rgba(0,0,0,.5);will-change:transform;animation:fragFloat 13s ease-in-out infinite alternate}
+@keyframes fragFloat{from{transform:translateY(8px) rotate(var(--r,0deg))}to{transform:translateY(-22px) rotate(calc(var(--r,0deg) + 4deg))}}
+
+/* ============ BUTTONS (con zoom al hover) ============ */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Inter';font-weight:600;font-size:1rem;
+  padding:15px 30px;border-radius:100px;cursor:pointer;border:1px solid transparent;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s,color .35s;will-change:transform}
+.btn-primary{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#26121A;box-shadow:0 8px 24px rgba(255,77,138,.28)}
+.btn-primary:hover{transform:scale(1.08);box-shadow:0 14px 38px rgba(255,77,138,.45)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{transform:scale(1.08);border-color:var(--gold);color:var(--gold);box-shadow:var(--glow)}
+.btn:active{transform:scale(1.02)}
+
+/* ============ NAV ============ */
+header.nav{position:fixed;top:0;left:0;width:100%;z-index:200;transition:.4s var(--ease)}
+/* banda oscura tras el menú para que los enlaces se lean sobre la foto clara del piano */
+header.nav::before{content:"";position:absolute;left:0;top:0;width:100%;height:190%;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,5,7,.85),rgba(8,5,7,.32) 52%,transparent);transition:opacity .4s var(--ease)}
+header.nav.scrolled::before{opacity:0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:20px 24px;transition:.4s var(--ease)}
+header.nav.scrolled{background:rgba(10,10,12,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+header.nav.scrolled .nav-inner{padding:13px 24px}
+.logo{font-family:'Playfair Display';font-weight:700;font-size:1.5rem;display:flex;align-items:center;gap:11px}
+.logo .dot{width:34px;height:34px;background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));border-radius:50%;display:grid;place-items:center;color:#000;font-size:1.1rem;box-shadow:var(--glow)}
+.logo small{font-family:'Inter';font-weight:500;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:-3px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a.link{font-weight:600;font-size:.95rem;color:#F2EAEE;text-shadow:0 1px 10px rgba(0,0,0,.55);transition:color .25s;position:relative}
+.nav-links a.link:hover{color:var(--gold)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.nav-toggle span{width:26px;height:2px;background:var(--ink);border-radius:3px;transition:.3s}
+
+/* ============ HERO · FOTO DEL PIANO ROSA ============ */
+.hero{height:230vh;position:relative;z-index:2}
+.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg)}
+
+/* --- foto del piano rosa pegada al borde derecho --- */
+.hero-piano{position:absolute;right:0;top:0;height:100%;width:min(64%,820px);z-index:1;will-change:opacity;
+  background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 15%,#d8dade 42%,#e9ebee 70%,#f1f3f5 100%)}
+.hero-piano .slice{position:absolute;inset:0;background:url(assets/piano-rosa.jpg) center center/cover no-repeat;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%);backface-visibility:hidden}
+.hero-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,5,7,.97) 24%,rgba(8,5,7,.6) 46%,rgba(8,5,7,.15) 64%,transparent 78%),linear-gradient(0deg,rgba(8,5,7,.55),transparent 28%)}
+.hero-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.4;background:radial-gradient(130% 100% at 82% 50%,transparent 52%,rgba(0,0,0,.5))}
+
+.scroll-hint{position:absolute;bottom:18px;left:max(24px,6vw);transform:none;z-index:6;color:var(--ink-soft);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.7}
+.scroll-hint .mouse{width:22px;height:34px;border:1.5px solid var(--ink-soft);border-radius:12px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:var(--gold);border-radius:2px;animation:wheel 1.5s infinite}
+@keyframes wheel{0%{opacity:0;top:6px}40%{opacity:1}80%{opacity:0;top:16px}}
+/* hero content (a la izquierda) */
+.hero-content{position:absolute;left:max(24px,10vw);top:20%;transform:translateY(-50%);z-index:5;text-align:left;max-width:min(44vw,540px);padding:0;will-change:transform,opacity}
+.hero-content h1{font-size:var(--fs-hero);margin:20px 0 22px;font-weight:800}
+.hero-content p.lead{font-size:var(--fs-lead);color:var(--ink-soft);max-width:520px;margin:0 0 38px}
+.hero-content .eyebrow{justify-content:flex-start}
+.hero-cta{display:flex;gap:16px;justify-content:flex-start;flex-wrap:wrap}
+
+/* ============ MARQUEE ============ */
+.marquee{background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-deep));color:#0A0A0C;padding:16px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:10}
+.marquee-track{display:inline-flex;animation:scroll-x 28s linear infinite;font-family:'Playfair Display';font-size:1.35rem;font-style:italic;font-weight:600}
+.marquee-track span{display:inline-flex;align-items:center}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ TECLADO INTERACTIVO (dentro de la sección de precios) ============ */
+.price-keys{margin-top:76px;text-align:center;position:relative;border-radius:var(--radius-lg);overflow:hidden;padding:34px 10px 26px;background:#0c070a;border:1px solid var(--border-soft)}
+.price-keys::before{content:"";position:absolute;inset:0;background:url(assets/foto-2.jpg) center/cover no-repeat;opacity:.16;filter:grayscale(.2) brightness(.7)}
+.price-keys::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 30%,rgba(255,77,138,.10),transparent 70%)}
+.price-keys>*{position:relative;z-index:1}
+.kbd-hint{color:var(--ink-soft);font-size:.96rem;margin-bottom:14px}
+.keyboard{position:relative;display:flex;justify-content:center;align-items:flex-start;height:210px;padding:0 14px;perspective:1100px}
+.k{position:relative;cursor:pointer;transform-origin:top center;transition:transform .22s var(--ease),box-shadow .22s var(--ease),filter .22s}
+.k.white{width:clamp(20px,3.2vw,44px);height:184px;background:linear-gradient(180deg,#ffffff,#f1e9ee 88%,#d9ccd4);border:1px solid #d8c8d0;border-radius:0 0 7px 7px;box-shadow:inset 0 -12px 18px rgba(0,0,0,.08);z-index:1}
+.k.white+.k.white{margin-left:-1px}
+.k.black{width:clamp(12px,1.9vw,27px);height:114px;background:linear-gradient(180deg,#2c2c34,#080709);border-radius:0 0 5px 6px;margin-left:calc(clamp(12px,1.9vw,27px)/-2);margin-right:calc(clamp(12px,1.9vw,27px)/-2);z-index:3;box-shadow:0 6px 10px rgba(0,0,0,.5)}
+.k.white:hover{transform:translateY(12px) scale(1.16);box-shadow:0 26px 52px rgba(255,77,138,.42),0 0 0 1px var(--gold);filter:brightness(1.02);z-index:6}
+.k.black:hover{transform:translateY(8px) scale(1.24);box-shadow:0 22px 46px rgba(255,77,138,.55),0 0 20px rgba(255,157,191,.7);z-index:7}
+.k.lit{filter:brightness(1.1) drop-shadow(0 0 10px rgba(255,157,191,.8))}
+.k .note{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;color:var(--gold-deep);opacity:0;transition:opacity .2s;font-family:'Inter';pointer-events:none}
+.k.white:hover .note{opacity:.9}
+
+/* ============ SECTIONS ============ */
+.section{padding:134px 0;position:relative;z-index:1;background:rgba(10,7,8,.72)}
+.section.alt{background:rgba(18,13,16,.56)}
+/* inicio y fin de cada hoja: filo rosa con brillo + degradado de entrada/salida */
+.section::before,.section::after{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}
+.section::before{top:0;background:radial-gradient(120% 100% at 50% 0,rgba(255,77,138,.11),transparent 72%),linear-gradient(90deg,transparent,var(--gold),transparent) no-repeat 50% 0/min(640px,84%) 1px}
+.section::after{bottom:0;background:radial-gradient(120% 100% at 50% 100%,rgba(255,77,138,.08),transparent 72%),linear-gradient(90deg,transparent,var(--gold-deep),transparent) no-repeat 50% 100%/min(640px,84%) 1px}
+.section .wrap{position:relative;z-index:2}
+.section-head{max-width:680px;margin-bottom:64px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:var(--fs-h2);margin:18px 0 16px}
+.section-head p{font-size:var(--fs-lead);color:var(--ink-soft)}
+
+/* ============ DISCIPLINAS ============ */
+.disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.disc-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:40px 34px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s;position:relative;overflow:hidden}
+.disc-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--gold),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s}
+.disc-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-l)}
+.disc-card:hover::after{opacity:1}
+.disc-card .ico{width:66px;height:66px;border-radius:16px;display:grid;place-items:center;font-size:2rem;margin-bottom:24px;background:var(--surface-2);border:1px solid var(--border)}
+.disc-card h3{font-size:var(--fs-h3);margin-bottom:6px}
+.disc-card .who{font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.disc-card p{color:var(--ink-soft)}
+.disc-card .badge{position:absolute;top:24px;right:-36px;background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#26121A;font-weight:700;font-size:.66rem;letter-spacing:.12em;padding:6px 42px;transform:rotate(45deg);text-transform:uppercase}
+
+/* ============ CAMINO ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.step .num{font-family:'Playfair Display';font-size:3.6rem;font-weight:700;color:var(--gold);line-height:1;opacity:.9}
+.step .num::after{content:"";display:block;width:34px;height:1px;background:var(--border);margin:16px 0}
+.step h3{font-size:1.3rem;margin-bottom:10px}
+.step p{color:var(--ink-soft);font-size:.98rem}
+
+/* ============ PARA QUIEN (bento) ============ */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(170px,auto);gap:18px}
+.bento .cell{border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border-soft);transition:transform .45s var(--ease),border-color .45s}
+.bento .cell:hover{transform:translateY(-6px);border-color:var(--border)}
+.bento .cell h3{font-size:1.4rem;margin-bottom:6px}
+.bento .cell p{color:var(--ink-soft);font-size:.95rem}
+.bento .cell .big{font-size:1.7rem;width:56px;height:56px;border-radius:15px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);margin-bottom:18px;flex:none}
+.bento .c1{grid-column:span 2;background:linear-gradient(135deg,#211519,var(--surface));border-color:var(--border)}
+.bento .c1 h3{color:var(--gold)}
+.bento .c4{grid-column:span 2;background:linear-gradient(135deg,#1b1316,var(--surface));border-color:var(--border)}
+.bento .c4 h3{color:var(--gold)}
+
+/* ============ PROFE ============ */
+.profe{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.profe-photo{aspect-ratio:4/5;border-radius:var(--radius-lg);background:#16161c url(assets/profe.jpg) center top/cover no-repeat;
+  border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:var(--shadow-l);display:grid;place-items:end center;padding:18px}
+.profe-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.35)),radial-gradient(circle at 50% 30%,rgba(255,77,138,.10),transparent 60%)}
+.profe-photo .ph-label{position:relative;background:rgba(10,10,12,.72);border:1px solid var(--border);color:var(--gold);padding:11px 20px;border-radius:100px;font-weight:600;font-size:.85rem;backdrop-filter:blur(4px)}
+.profe-text h2{font-size:var(--fs-h2);margin:18px 0 20px}
+.profe-text p{color:var(--ink-soft);font-size:1.06rem;margin-bottom:16px}
+
+/* ============ PLANES ============ */
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.plan{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:30px 22px;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.plan:hover{transform:translateY(-10px) scale(1.035);box-shadow:var(--shadow-l);border-color:var(--gold)}
+.plan.featured{background:linear-gradient(160deg,#261419,#161013);border:1px solid var(--gold);box-shadow:var(--glow)}
+.plan .ptitle{font-family:'Playfair Display';font-size:1.45rem;margin-bottom:6px}
+.plan .ptag{font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.plan .price{font-family:'Playfair Display';font-size:2rem;margin-bottom:4px;color:var(--gold)}
+.plan .price small{font-family:'Inter';font-size:.82rem;font-weight:500;color:var(--ink-soft)}
+.plan ul{list-style:none;margin:20px 0 26px;flex:1}
+.plan ul li{padding:8px 0 8px 26px;position:relative;font-size:.95rem;color:var(--ink-soft)}
+.plan ul li::before{content:"♪";position:absolute;left:0;color:var(--gold);font-weight:700}
+.plan .btn{width:100%;justify-content:center;margin-top:auto}
+
+/* ============ IMAN ============ */
+.magnet{background:linear-gradient(135deg,var(--gold-soft),var(--gold),var(--gold-deep));border-radius:var(--radius-lg);padding:62px;color:#26121A;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;overflow:hidden;position:relative;box-shadow:var(--shadow-l)}
+.magnet .eyebrow{color:#26121A}.magnet .eyebrow::before{background:#26121A}
+.magnet h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px;color:#26121A}
+.magnet p{color:#5a2730;font-size:1.05rem;margin-bottom:8px}
+.lead-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.lead-form input{flex:1;min-width:200px;padding:15px 22px;border-radius:100px;border:1px solid rgba(0,0,0,.2);font-family:'Inter';font-size:1rem;background:rgba(255,255,255,.85)}
+.lead-form .btn-dark{background:#0A0A0C;color:var(--gold)}
+.lead-form .btn-dark:hover{transform:scale(1.08);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.magnet .gift{font-size:8rem;text-align:center;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25))}
+.form-msg{margin-top:16px;font-weight:700;display:none;color:#26121A}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border-soft)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Playfair Display';font-size:1.2rem;font-weight:600;color:var(--ink);transition:color .3s}
+.faq-q:hover{color:var(--gold)}
+.faq-q .plus{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:1.3rem;color:var(--gold);transition:transform .35s var(--ease),background .35s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--gold);color:#000}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{padding:0 0 26px;color:var(--ink-soft)}
+
+/* ============ CTA FINAL ============ */
+.cta-final{text-align:center;padding:140px 24px;position:relative;z-index:10;overflow:hidden;background:radial-gradient(circle at 50% 0%,#1d1519,var(--bg) 60%)}
+.cta-final h2{font-size:clamp(2.2rem,5.2vw,4.2rem);margin-bottom:22px}
+.cta-final p{color:var(--ink-soft);font-size:var(--fs-lead);max-width:520px;margin:0 auto 38px}
+
+/* ============ FOOTER ============ */
+footer{background:#070708;color:var(--ink);padding:74px 0 36px;border-top:1px solid var(--border);position:relative;z-index:10}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;margin-bottom:46px}
+.foot-grid h4{font-family:'Inter';font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.foot-grid a,.foot-grid p{color:var(--ink-soft);display:block;margin-bottom:11px;font-size:.95rem;transition:color .25s}
+.foot-grid a:hover{color:var(--gold)}
+.foot-logo{font-family:'Playfair Display';font-size:1.7rem;margin-bottom:14px;color:var(--ink)}
+.foot-bottom{border-top:1px solid var(--border-soft);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--ink-soft)}
+.ph{background:rgba(255,77,138,.14);color:var(--gold);padding:1px 8px;border-radius:5px;font-weight:600;font-size:.92em}
+
+/* ============ BARRA DE CONFIANZA (stats) ============ */
+.stats-bar{border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);background:var(--bg-2);position:relative;z-index:10}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:46px 0}
+.stat{text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:1px;height:46px;background:var(--border-soft)}
+.stat .num{font-family:'Playfair Display';font-size:clamp(2.2rem,4vw,3.1rem);font-weight:700;color:var(--gold);line-height:1}
+.stat .num .ph{background:none;color:var(--gold);padding:0}
+.stat .lbl{display:block;margin-top:8px;font-size:.86rem;letter-spacing:.04em;color:var(--ink-soft)}
+
+/* ============ TESTIMONIOS ============ */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tst{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:34px 30px;position:relative;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.tst:hover{transform:translateY(-8px);box-shadow:var(--shadow-l);border-color:var(--border)}
+.tst .quote{font-family:'Playfair Display';font-size:2.6rem;line-height:0;color:var(--gold);opacity:.55;display:block;height:18px}
+.tst .stars{color:var(--gold);letter-spacing:3px;font-size:.95rem;margin:6px 0 14px}
+.tst p{color:var(--ink);font-size:1.02rem;margin-bottom:22px}
+.tst .who-row{display:flex;align-items:center;gap:13px}
+.tst .av{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:700;color:#26121A;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));font-family:'Playfair Display'}
+.tst .who-row b{font-family:'Inter';font-weight:600;font-size:.96rem;display:block}
+.tst .who-row span{font-size:.82rem;color:var(--ink-soft)}
+
+/* ============ CTA STICKY MÓVIL ============ */
+.mobile-cta{position:fixed;left:0;bottom:0;width:100%;z-index:150;display:none;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(10,10,12,.86);backdrop-filter:blur(16px);border-top:1px solid var(--border);transform:translateY(120%);transition:transform .45s var(--ease)}
+.mobile-cta.show{transform:translateY(0)}
+.mobile-cta .btn{flex:1;justify-content:center;padding:14px 18px;font-size:.95rem}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .disc-grid,.steps,.plans{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento .c1,.bento .c4{grid-column:span 2}
+  .profe{grid-template-columns:1fr;gap:36px}
+  .magnet{grid-template-columns:1fr;padding:44px}.magnet .gift{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .tst-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:34px 24px}
+  .stat:nth-child(3)::before{display:none}
+  /* hero apilado en móvil: foto a pantalla completa, texto abajo */
+  .hero-piano{width:100%;right:0;background:#eef0f2}
+  .hero-piano .slice{-webkit-mask-image:none;mask-image:none;background-position:center top}
+  .hero-overlay{background:linear-gradient(180deg,rgba(8,5,7,.8),rgba(8,5,7,.32) 40%,rgba(8,5,7,.94))}
+  .hero-content{position:absolute;left:0;right:0;top:auto;bottom:7%;transform:none;max-width:none;text-align:center;padding:0 24px}
+  .hero-content .eyebrow{justify-content:center}
+  .hero-cta{justify-content:center}
+  .scroll-hint{display:none}
+}
+@media(max-width:640px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:330px;background:var(--surface);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:var(--shadow-l)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-toggle{display:flex;z-index:201}
+  .nav-toggle.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle.x span:nth-child(2){opacity:0}
+  .nav-toggle.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .disc-grid,.steps,.plans,.bento{grid-template-columns:1fr}
+  .bento .c1,.bento .c4{grid-column:span 1}
+  .section{padding:84px 0}
+  .hero{height:200vh}
+  .foot-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat::before{display:none!important}
+  .mobile-cta{display:flex}
+  body{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto}
+  .reveal,.reveal-l,.reveal-r,.reveal-scale,.reveal-blur{opacity:1!important;transform:none!important;filter:none!important;transition:none}
+  .hero{height:100vh}
+  .hero-piano{opacity:1!important}
+  .hero-piano .slice{transform:none!important}
+  .hero-content{transform:none!important;opacity:1!important}
+}
+
+/* ============================================================ */
+/* ============ POLISH v2 · tipografía + color + motion ======= */
+/* ============================================================ */
+:root{
+  --ink-soft:#C5B9BF;                 /* +contraste de lectura */
+  --gold-2:#FF6FA3;
+  --rose-glow:rgba(255,77,138,.5);
+}
+/* tipografía: equilibrado de líneas y kerning fino */
+h1,h2,h3,h4{text-wrap:balance}
+p,.lead,.hero-content p.lead,.section-head p{text-wrap:pretty;font-feature-settings:"kern","liga"}
+.section-head h2{letter-spacing:-.015em}
+/* palabra acentuada con degradado brillante (en vez de rosa plano) */
+em.it{background:linear-gradient(100deg,var(--gold-soft),var(--gold) 45%,var(--gold-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+/* títulos de sección con un brillo blanco→rosa muy sutil */
+.section-head h2,.cta-final h2{background:linear-gradient(176deg,#ffffff 34%,#ffd6e6 128%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ===== Barra de progreso de lectura ===== */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-soft));box-shadow:0 0 14px var(--rose-glow)}
+
+/* ===== Variantes de reveal (más variedad al hacer scroll) ===== */
+.reveal-l{opacity:0;transform:translateX(-48px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-r{opacity:0;transform:translateX(48px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-blur{opacity:0;filter:blur(13px);transform:translateY(28px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+.reveal-l.in,.reveal-r.in,.reveal-scale.in,.reveal-blur.in{opacity:1;transform:none;filter:none}
+
+/* ===== Tilt 3D en tarjetas ===== */
+.disc-grid,.plans,.tst-grid{perspective:1200px}
+.disc-card,.plan,.tst{transform-style:preserve-3d;will-change:transform}
+
+/* ===== Subrayado que se dibuja al revelar el título de sección ===== */
+.section-head.center h2{position:relative;display:inline-block}
+.section-head.center h2::after{content:"";position:absolute;left:50%;bottom:-15px;width:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-50%);
+  transition:width 1s var(--ease) .3s;border-radius:2px}
+.section-head.center.in h2::after{width:128px}
+
+/* ===== Notas musicales que ascienden con el scroll ===== */
+.notes-float{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.notes-float .note-f{position:absolute;color:var(--gold-soft);opacity:0;will-change:transform,opacity;
+  text-shadow:0 0 12px var(--rose-glow)}
+
+/* ===== GALERÍA · momentos en clase ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-item{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:3/4;
+  border:1px solid var(--border-soft);box-shadow:var(--shadow-m);cursor:pointer;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s}
+.g-item:hover{transform:translateY(-6px);box-shadow:var(--shadow-l);border-color:var(--gold)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.g-item:hover img{transform:scale(1.07)}
+.g-item::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 52%,rgba(8,5,7,.66))}
+.g-cap{position:absolute;left:15px;bottom:13px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  font-size:.82rem;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.g-cap .gico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.95rem;
+  background:rgba(255,77,138,.85);box-shadow:var(--glow)}
+@media(max-width:900px){.gallery-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="sheet-bg" id="sheetBg" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="logo">
+      <span class="dot">♪</span>
+      <span>Melody<small>Escuela de Música</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#disciplinas" class="link">Disciplinas</a>
+      <a href="#camino" class="link">Cómo funciona</a>
+      <a href="#profe" class="link">Sobre mí</a>
+      <a href="#planes" class="link">Modalidades</a>
+      <a href="#contacto" class="btn btn-primary">Clase de prueba</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO · ESCENARIO DE CONCIERTO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-sticky">
+    <div class="hero-piano" id="heroPiano" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+
+    <div class="hero-content" id="heroContent">
+      <span class="eyebrow" style="display:inline-flex">Piano · Guitarra · Solfeo</span>
+      <h1>Donde la música<br>se vuelve <em class="it">tuya</em></h1>
+      <p class="lead">Escuela de música en español, online y presencial. Para niños y adultos de cualquier nivel. Empieza a tocar desde la primera clase.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/18639697355" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 1.67c4.55 0 8.24 3.69 8.24 8.24 0 4.55-3.69 8.24-8.24 8.24-1.5 0-2.97-.4-4.25-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.25-4.36c0-4.55 3.69-8.24 8.24-8.24m4.71 11.63c-.07-.12-.26-.19-.54-.33-.28-.14-1.65-.81-1.91-.91-.26-.09-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.63-1.51-.86-2.07-.23-.55-.46-.47-.63-.48l-.54-.01c-.18 0-.49.07-.74.35-.26.28-.97.95-.97 2.32s1 2.69 1.14 2.88c.14.18 1.96 3 4.76 4.21.66.29 1.18.46 1.59.59.67.21 1.27.18 1.75.11.53-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32"/></svg>WhatsApp</a>
+        <a href="https://instagram.com/dayanamachiran" target="_blank" rel="noopener" class="btn btn-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><div class="mouse"></div><span>Desliza</span></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ============ BARRA DE CONFIANZA ============ -->
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num" data-count="147">147</div><span class="lbl">Alumnos felices</span></div>
+      <div class="stat reveal d1"><div class="num" data-count="18">18</div><span class="lbl">Años enseñando</span></div>
+      <div class="stat reveal d2"><div class="num">3</div><span class="lbl">Disciplinas (piano, guitarra, solfeo)</span></div>
+      <div class="stat reveal d3"><div class="num">5,0<span style="color:var(--gold-soft)">★</span></div><span class="lbl">Valoración media</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DISCIPLINAS ============ -->
+<section class="section" id="disciplinas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Qué puedes aprender</span>
+      <h2>Tres caminos, una misma pasión</h2>
+      <p>Elige por dónde empezar. Muchos alumnos combinan su instrumento con solfeo para avanzar el doble de rápido.</p>
+    </div>
+    <div class="disc-grid">
+      <div class="disc-card reveal">
+        <span class="badge">Favorito</span>
+        <div class="ico">🎹</div>
+        <span class="who">Niños y adultos · todos los niveles</span>
+        <h3>Piano</h3>
+        <p>Desde tus primeras notas hasta tus piezas favoritas. Postura, lectura, técnica y un repertorio que disfrutarás tocando.</p>
+      </div>
+      <div class="disc-card reveal d1">
+        <div class="ico">🎸</div>
+        <span class="who">Niños y adultos · todos los niveles</span>
+        <h3>Guitarra</h3>
+        <p>Acordes, ritmos y tus primeras canciones desde el inicio. Acústica o eléctrica, para acompañarte o tocar en serio.</p>
+      </div>
+      <div class="disc-card reveal d2">
+        <div class="ico">🎼</div>
+        <span class="who">La base de todo músico</span>
+        <h3>Solfeo</h3>
+        <p>Lectura musical, teoría, ritmo y educación del oído. El cimiento que hace que el piano y la guitarra te resulten mucho más fáciles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMINO ============ -->
+<section class="section alt" id="camino">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Cómo funciona</span>
+      <h2>Tu primera clase, paso a paso</h2>
+      <p>Sin complicaciones. Así de sencillo es empezar a tocar con Melody.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Reserva tu prueba</h3><p>Pide tu clase de prueba sin compromiso y cuéntame qué quieres aprender.</p></div>
+      <div class="step reveal d1"><div class="num">02</div><h3>Nos conocemos</h3><p>Vemos tu nivel y tus gustos para armar un plan a tu medida y tu ritmo.</p></div>
+      <div class="step reveal d2"><div class="num">03</div><h3>Empiezas a tocar</h3><p>Desde el primer día pones las manos en el instrumento. Nada de teoría aburrida.</p></div>
+      <div class="step reveal d3"><div class="num">04</div><h3>Avanzas con gusto</h3><p>Clase a clase sumas piezas, técnica y confianza. A tu paso, siempre acompañado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUIEN ============ -->
+<section class="section" id="paraquien">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">¿Es para mí?</span>
+      <h2>La música es para todos</h2>
+    </div>
+    <div class="bento">
+      <div class="cell c1 reveal"><span class="big">🧒</span><h3>Niños y peques</h3><p>Clases pacientes y dinámicas que despiertan el amor por la música desde pequeños.</p></div>
+      <div class="cell c2 reveal d1"><span class="big">🌱</span><h3>Adultos principiantes</h3><p>¿Nunca tocaste? El mejor momento para empezar es hoy. Sin prisa y sin vergüenza.</p></div>
+      <div class="cell c3 reveal d2"><span class="big">🎯</span><h3>Nivel intermedio</h3><p>Pule tu técnica, lee mejor y amplía tu repertorio con guía personalizada.</p></div>
+      <div class="cell c4 reveal d1"><span class="big">🌎</span><h3>Estés donde estés</h3><p>Clases online por Zoom en español para toda la comunidad hispana, dentro y fuera de EE. UU. También presencial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFE ============ -->
+<section class="section alt" id="profe">
+  <div class="wrap">
+    <div class="profe">
+      <div class="profe-photo reveal-l" role="img" aria-label="Dayana Martínez, profesora de música"></div>
+      <div class="profe-text reveal-r">
+        <span class="eyebrow">Sobre mí</span>
+        <h2>Hola, soy <em class="it">Dayana Martínez</em></h2>
+        <p>Soy la profesora detrás de Melody y enseño piano, guitarra y solfeo con un mismo objetivo: que toques desde el primer día y que las clases sean lo mejor de tu semana.</p>
+        <p>Creo en el aprendizaje a tu ritmo, sin presiones ni exámenes que asusten. Cada plan se adapta a ti: a tu edad, tu nivel y la música que te emociona.</p>
+        <p style="color:var(--ink)"><b>Cuéntame en una clase de prueba qué te gustaría tocar.</b></p>
+        <a href="#contacto" class="btn btn-primary" style="margin-top:16px">Reservar clase de prueba</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA · MOMENTOS EN CLASE ============ -->
+<section class="section" id="galeria">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Momentos en clase</span>
+      <h2>Alumnos que ya están tocando</h2>
+      <p>Fotos reales de niños y jóvenes aprendiendo piano y guitarra en las clases de Dayana.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="g-item reveal"><img src="assets/alumno-1.jpg" alt="Alumna sonriendo durante su clase de piano" loading="lazy"><figcaption class="g-cap"><span class="gico">🎹</span>Piano</figcaption></figure>
+      <figure class="g-item reveal d1"><img src="assets/alumno-3.jpg" alt="Alumno practicando en el teclado" loading="lazy"><figcaption class="g-cap"><span class="gico">🎹</span>Piano</figcaption></figure>
+      <figure class="g-item reveal d2"><img src="assets/alumno-5.jpg" alt="Alumno tocando la guitarra acústica" loading="lazy"><figcaption class="g-cap"><span class="gico">🎸</span>Guitarra</figcaption></figure>
+      <figure class="g-item reveal"><img src="assets/alumno-2.jpg" alt="Alumna concentrada tocando el piano" loading="lazy"><figcaption class="g-cap"><span class="gico">🎹</span>Piano</figcaption></figure>
+      <figure class="g-item reveal d1"><img src="assets/alumno-4.jpg" alt="Alumno leyendo partitura mientras toca el teclado" loading="lazy"><figcaption class="g-cap"><span class="gico">🎼</span>Solfeo + piano</figcaption></figure>
+      <figure class="g-item reveal d2"><img src="assets/alumno-6.jpg" alt="Alumno practicando acordes con la guitarra" loading="lazy"><figcaption class="g-cap"><span class="gico">🎸</span>Guitarra</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANES ============ -->
+<section class="section alt" id="planes">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Modalidades</span>
+      <h2>Elige cómo quieres aprender</h2>
+      <p>Paga por bono de clases o por clase suelta. Stripe, PayPal o transferencia.</p>
+    </div>
+    <div class="plans">
+      <div class="plan featured reveal">
+        <span class="ptag">Empieza aquí</span>
+        <div class="ptitle">Clase de prueba</div>
+        <div class="price">$5</div>
+        <ul><li>Conoces a tu profe</li><li>Vemos tu nivel</li><li>Tocas desde el día 1</li><li>Sin compromiso</li></ul>
+        <a href="#contacto" class="btn btn-primary">Reservar</a>
+      </div>
+      <div class="plan reveal d1">
+        <span class="ptag">1 a 1 · Online</span>
+        <div class="ptitle">Individual online</div>
+        <div class="price">$40 <small>/ clase</small></div>
+        <ul><li>Por Zoom, en español</li><li>100% personalizada</li><li>Horario flexible</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+      <div class="plan reveal d2">
+        <span class="ptag">1 a 1 · Presencial</span>
+        <div class="ptitle">Individual presencial</div>
+        <div class="price">$50 <small>/ clase</small></div>
+        <ul><li>Opción premium</li><li>Atención cara a cara</li><li>Winter Haven, FL</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+      <div class="plan reveal d3">
+        <span class="ptag">En grupo · Zoom</span>
+        <div class="ptitle">Clase grupal</div>
+        <div class="price">$20 <small>/ clase</small></div>
+        <ul><li>Aprende acompañado</li><li>Más económica</li><li>Ambiente motivador</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+      <div class="plan reveal d3">
+        <span class="ptag">Ahorra · Mensual</span>
+        <div class="ptitle">Paquete mensual</div>
+        <div class="price">$150 <small>/ mes</small></div>
+        <ul><li>4 clases al mes</li><li>El mejor precio por clase</li><li>Progreso constante</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Más info</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--ink-soft);font-size:.95rem">Próximamente: <span class="gold">curso grabado autoguiado</span> para aprender cuando quieras.</p>
+
+    <!-- TECLADO INTERACTIVO (en la misma sección, debajo de las tarjetas) -->
+    <div class="price-keys reveal" id="teclado">
+      <p class="kbd-hint">Pasa el ratón por las teclas — suenan y hacen <em class="it">zoom</em> 🎵</p>
+      <div class="keyboard" id="keyboard" role="application" aria-label="Teclado interactivo: pasa el ratón para tocar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="section alt" id="testimonios">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Lo que dicen mis alumnos</span>
+      <h2>Historias que suenan bien</h2>
+      <p>Familias y alumnos que ya tocan gracias a las clases con Dayana.</p>
+    </div>
+    <div class="tst-grid">
+      <div class="tst reveal">
+        <span class="quote">&ldquo;</span>
+        <div class="stars">★★★★★</div>
+        <p>Mi hijo Mateo (8 años) empezó sin saber nada de piano y en pocos meses ya toca sus primeras canciones completas. La profesora Dayana tiene una paciencia increíble con los niños y hace que cada clase sea divertida. Lo recomiendo muchísimo.</p>
+        <div class="who-row"><div class="av">C</div><div><b>Carolina R.</b><span>Mamá de Mateo · piano</span></div></div>
+      </div>
+      <div class="tst reveal d1">
+        <span class="quote">&ldquo;</span>
+        <div class="stars">★★★★★</div>
+        <p>Mi hija quería aprender guitarra pero era muy tímida. Con Dayana ganó confianza clase a clase. Ahora no va a ningún sitio sin su guitarra y le encanta. Las clases por Zoom funcionan perfecto y son muy organizadas.</p>
+        <div class="who-row"><div class="av">L</div><div><b>Luis F.</b><span>Papá de Valentina · guitarra</span></div></div>
+      </div>
+      <div class="tst reveal d2">
+        <span class="quote">&ldquo;</span>
+        <div class="stars">★★★★★</div>
+        <p>Llevamos a nuestra niña a solfeo con la profe Dayana y la diferencia es enorme. Ahora lee música de verdad, no solo memoriza. Explica todo de forma sencilla para que un niño lo entienda.</p>
+        <div class="who-row"><div class="av">A</div><div><b>Andrea M.</b><span>Mamá de alumna · solfeo</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMAN ============ -->
+<section class="section" id="regalo">
+  <div class="wrap">
+    <div class="magnet reveal-scale">
+      <div>
+        <span class="eyebrow">Regalo gratis</span>
+        <h2>Tu primera mini lección de solfeo</h2>
+        <p>Déjame tu email y te envío una mini lección en PDF para leer tus primeras notas musicales hoy mismo.</p>
+        <p style="opacity:.75;font-size:.95rem">Sin spam. Solo música y novedades de las clases.</p>
+        <form class="lead-form" id="leadForm">
+          <input type="email" placeholder="tu@email.com" required aria-label="Tu email">
+          <button type="submit" class="btn btn-dark">Quiero mi lección</button>
+        </form>
+        <p class="form-msg" id="formMsg">¡Gracias! 🎵 Revisa tu correo en breve. (Demo — conecta tu herramienta de email real)</p>
+      </div>
+      <div class="gift">🎼</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Dudas frecuentes</span>
+      <h2>Lo que más me preguntan</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">¿Necesito tener un instrumento para empezar? <span class="plus">+</span></button><div class="faq-a"><p>Para piano y guitarra es ideal tener tu instrumento (o un teclado para empezar), pero en la clase de prueba lo vemos juntos y te aconsejo qué conseguir según tu presupuesto. Para solfeo no necesitas nada.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">¿Cómo son las clases online? <span class="plus">+</span></button><div class="faq-a"><p>Son en vivo por Zoom, uno a uno o en grupo, en español. Ves y oyes todo en directo, igual que una clase presencial pero desde casa, estés donde estés.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">¿Sirve para niños y también para adultos? <span class="plus">+</span></button><div class="faq-a"><p>Sí. Adapto cada clase a la edad y el nivel del alumno, desde peques que empiezan hasta adultos que retoman o quieren mejorar.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">¿Cómo se paga? <span class="plus">+</span></button><div class="faq-a"><p>Puedes pagar por bono de clases o por clase suelta, mediante Stripe, PayPal o transferencia. Lo vemos en la clase de prueba.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Nunca he tocado nada, ¿es muy tarde? <span class="plus">+</span></button><div class="faq-a"><p>Para nada. La mayoría de adultos empieza desde cero y a su ritmo. El único requisito son las ganas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final" id="contacto">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Empieza hoy</span>
+      <h2>¿Listo para tocar tu <em class="it">primera pieza</em>?</h2>
+      <p>Reserva tu clase de prueba y descubre lo gratificante que es hacer música contigo mismo al mando.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/18639697355" target="_blank" rel="noopener" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 1.67c4.55 0 8.24 3.69 8.24 8.24 0 4.55-3.69 8.24-8.24 8.24-1.5 0-2.97-.4-4.25-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.25-4.36c0-4.55 3.69-8.24 8.24-8.24m4.71 11.63c-.07-.12-.26-.19-.54-.33-.28-.14-1.65-.81-1.91-.91-.26-.09-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.32.21-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.63-1.51-.86-2.07-.23-.55-.46-.47-.63-.48l-.54-.01c-.18 0-.49.07-.74.35-.26.28-.97.95-.97 2.32s1 2.69 1.14 2.88c.14.18 1.96 3 4.76 4.21.66.29 1.18.46 1.59.59.67.21 1.27.18 1.75.11.53-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.32"/></svg>Escríbeme por WhatsApp</a>
+        <a href="https://instagram.com/dayanamachiran" target="_blank" rel="noopener" class="btn btn-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a href="mailto:academiamelody1987@gmail.com" class="btn btn-ghost">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA STICKY MÓVIL ============ -->
+<div class="mobile-cta" id="mobileCta">
+  <a href="https://wa.me/18639697355" class="btn btn-primary">WhatsApp</a>
+  <a href="#contacto" class="btn btn-ghost">Clase de prueba</a>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">♪ Melody</div>
+        <p>Escuela de música online y presencial. Piano, guitarra y solfeo en español, para todas las edades. Clases presenciales en Winter Haven, FL.</p>
+      </div>
+      <div>
+        <h4>Explora</h4>
+        <a href="#disciplinas">Disciplinas</a><a href="#camino">Cómo funciona</a><a href="#profe">Sobre mí</a><a href="#planes">Modalidades</a><a href="#testimonios">Testimonios</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:academiamelody1987@gmail.com">academiamelody1987@gmail.com</a>
+        <a href="https://wa.me/18639697355">WhatsApp · +1 863 969 7355</a>
+        <a href="https://instagram.com/dayanamachiran">Instagram @dayanamachiran</a>
+        <a href="https://t.me/+18639697355">Telegram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Melody — Escuela de Música. Todos los derechos reservados.</span>
+      <span>Hecho con ♪ para los que aman la música</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Nav scroll ===== */
+const nav=document.getElementById('nav');
+const onNav=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onNav,{passive:true});onNav();
+
+/* ===== Mobile menu ===== */
+const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{links.classList.toggle('open');toggle.classList.toggle('x')});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.classList.remove('x')}));
+
+/* ===== Marquee build ===== */
+(()=>{const t='Piano &nbsp;♪&nbsp; Guitarra &nbsp;♪&nbsp; Solfeo &nbsp;♪&nbsp; Lectura musical &nbsp;♪&nbsp; Teoría &nbsp;♪&nbsp; Ritmo &nbsp;♪&nbsp; Oído &nbsp;♪&nbsp; ';
+  document.getElementById('marquee').innerHTML='<span>'+t.repeat(2)+'</span><span>'+t.repeat(2)+'</span>';})();
+
+/* ===== Audio compartido (Web Audio) ===== */
+const midiToFreq=m=>440*Math.pow(2,(m-69)/12);
+const Sound=(()=>{
+  let actx=null;
+  const ctx=()=>{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx;};
+  return {play(freq){if(!freq)return;const ac=ctx(),now=ac.currentTime;const osc=ac.createOscillator(),amp=ac.createGain();
+    osc.type='triangle';osc.frequency.value=+freq;
+    amp.gain.setValueAtTime(0,now);amp.gain.linearRampToValueAtTime(.22,now+.01);amp.gain.exponentialRampToValueAtTime(.0008,now+1.1);
+    osc.connect(amp).connect(ac.destination);osc.start(now);osc.stop(now+1.15);}};
+})();
+const litHit=(el,freq,ms)=>{const hit=()=>{Sound.play(freq);el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),ms||170);};
+  el.addEventListener('mouseenter',hit);el.addEventListener('pointerdown',e=>{e.preventDefault();hit();});};
+
+/* ===== Hero: el piano se separa en piezas (efecto hamburguesa) al hacer scroll ===== */
+(()=>{
+  const hero=document.querySelector('.hero');
+  const piano=document.getElementById('heroPiano');
+  const heroContent=document.getElementById('heroContent');
+  if(!hero||!piano)return;
+  // construir las franjas horizontales (todas con la misma foto, recortadas por bandas)
+  const N=6, slices=[];
+  for(let i=0;i<N;i++){
+    const s=document.createElement('div');s.className='slice';
+    const t=(i/N*100).toFixed(3), b=((N-i-1)/N*100).toFixed(3);
+    s.style.clipPath=s.style.webkitClipPath=`inset(${t}% 0 ${b}% 0)`;
+    piano.appendChild(s);slices.push(s);
+  }
+  const mid=(N-1)/2;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  function update(){
+    const max=hero.offsetHeight-window.innerHeight;
+    const p=Math.min(1,Math.max(0,window.scrollY/max));
+    // cada pieza levita: se aleja del centro (arriba sube, abajo baja)
+    slices.forEach((s,i)=>{
+      const d=i-mid;
+      s.style.transform=`translateY(${(d*p*84).toFixed(1)}px) scale(${(1+p*0.03).toFixed(3)})`;
+    });
+    piano.style.opacity=(1-p*0.45).toFixed(3);
+    heroContent.style.transform=`translateY(${(-p*72).toFixed(1)}px)`;
+    heroContent.style.opacity=(p>0.5?Math.max(0,1-(p-0.5)*3):1).toFixed(3);
+    ticking=false;
+  }
+  if(!reduce){
+    window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});
+    update();
+  }
+})();
+
+/* ===== Teclado interactivo: zoom + sonido al pasar el ratón ===== */
+(()=>{
+  const board=document.getElementById('keyboard');if(!board)return;
+  const WH=21, names=['Do','Re','Mi','Fa','Sol','La','Si'];
+  const W=[0,2,4,5,7,9,11], blackAfter=[0,1,3,4,5], BASE=48; // C3
+  for(let i=0;i<WH;i++){
+    const midi=BASE+Math.floor(i/7)*12+W[i%7];
+    const w=document.createElement('div');w.className='k white';w.dataset.freq=midiToFreq(midi).toFixed(2);
+    w.innerHTML='<span class="note">'+names[i%7]+'</span>';
+    litHit(w,w.dataset.freq,150);board.appendChild(w);
+    if(blackAfter.includes(i%7) && i<WH-1){
+      const b=document.createElement('div');b.className='k black';b.dataset.freq=midiToFreq(midi+1).toFixed(2);
+      litHit(b,b.dataset.freq,150);board.appendChild(b);
+    }
+  }
+})();
+
+/* ===== Fondo: hojas de solfeo rotas en pedazos ===== */
+(()=>{
+  const wrap=document.getElementById('sheetBg');if(!wrap)return;
+  const tears=[
+    'polygon(4% 6%,58% 0,98% 14%,92% 66%,100% 96%,46% 100%,8% 90%,0 42%)',
+    'polygon(0 10%,52% 2%,100% 0,94% 54%,100% 92%,40% 100%,6% 84%,2% 38%)',
+    'polygon(6% 0,64% 8%,96% 2%,100% 60%,88% 100%,34% 94%,0 100%,4% 44%)',
+    'polygon(0 0,60% 6%,100% 0,96% 50%,92% 100%,42% 92%,8% 100%,0 46%)'
+  ];
+  const N=12;let html='';
+  for(let i=0;i<N;i++){
+    const w=130+Math.random()*150, h=w*(1.05+Math.random()*0.55);
+    const top=Math.random()*92, left=Math.random()*92;
+    const r=(-22+Math.random()*44).toFixed(1);
+    const cp=tears[i%tears.length];
+    const bp=(Math.random()*100).toFixed(0)+'% '+(Math.random()*100).toFixed(0)+'%';
+    const dur=(10+Math.random()*8).toFixed(1), dl=(-Math.random()*9).toFixed(1);
+    html+=`<div class="frag" style="width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;top:${top.toFixed(1)}%;left:${left.toFixed(1)}%;--r:${r}deg;clip-path:${cp};-webkit-clip-path:${cp};background-position:${bp};animation-duration:${dur}s;animation-delay:${dl}s"></div>`;
+  }
+  wrap.innerHTML=html;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    wrap.querySelectorAll('.frag').forEach(f=>f.style.animation='none');
+})();
+
+/* ===== Reveal ===== */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-scale,.reveal-blur').forEach(el=>io.observe(el));
+
+/* ===== FAQ ===== */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement,a=q.nextElementSibling,open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;o.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true')}
+  });
+});
+
+/* ===== Cursor glow (solo dispositivos con puntero fino) ===== */
+(()=>{
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  const g=document.getElementById('cursorGlow');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,raf;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;g.style.opacity='1';if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+  function loop(){cx+=(x-cx)*.12;cy+=(y-cy)*.12;g.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;raf=requestAnimationFrame(loop);}
+})();
+
+/* ===== Botones magnéticos ===== */
+(()=>{
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  document.querySelectorAll('.btn-primary,.btn-ghost,.btn-dark').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const mx=e.clientX-r.left-r.width/2,my=e.clientY-r.top-r.height/2;b.style.transform=`translate(${mx*.18}px,${my*.28}px)`;});
+    b.addEventListener('pointerleave',()=>{b.style.transform='';});
+  });
+})();
+
+/* ===== CTA sticky móvil: aparece al salir del hero ===== */
+(()=>{
+  const cta=document.getElementById('mobileCta'),hero=document.querySelector('.hero');if(!cta||!hero)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>cta.classList.toggle('show',!e.isIntersecting)),{rootMargin:'-80% 0px 0px 0px'});
+  io.observe(hero);
+})();
+
+/* ===== Lead form ===== */
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();document.getElementById('formMsg').style.display='block';});
+
+/* ===== Barra de progreso de lectura ===== */
+(()=>{
+  const bar=document.createElement('div');bar.className='scroll-progress';document.body.appendChild(bar);
+  let t=false;
+  const upd=()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop)/max*100:0)+'%';t=false;};
+  addEventListener('scroll',()=>{if(!t){requestAnimationFrame(upd);t=true;}},{passive:true});
+  addEventListener('resize',upd,{passive:true});upd();
+})();
+
+/* ===== Tilt 3D en tarjetas (sólo puntero fino) ===== */
+(()=>{
+  if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.disc-card,.plan,.tst').forEach(card=>{
+    card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-8px) rotateX(${(-py*7).toFixed(2)}deg) rotateY(${(px*9).toFixed(2)}deg)`;});
+    card.addEventListener('pointerleave',()=>{card.style.transform='';});
+  });
+})();
+
+/* ===== Contador animado de stats (se activa al entrar en pantalla) ===== */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run=el=>{const end=+el.dataset.target,dur=1500,t0=performance.now();
+    const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(end*e).toLocaleString('es');
+      if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);};
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!reduce)run(e.target);ob.unobserve(e.target);}}),{threshold:.6});
+  document.querySelectorAll('.stat .num').forEach(n=>{
+    if(n.querySelector('*'))return;                       // tiene markup (ej. ★) → no tocar
+    const raw=(n.dataset.count||n.textContent).replace(/[^\d]/g,'');
+    if(!raw)return;                                       // placeholder o no numérico → no tocar
+    n.dataset.target=raw;n.textContent='0';ob.observe(n);
+  });
+})();
+
+/* ===== Notas musicales que ascienden con el scroll ===== */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const layer=document.createElement('div');layer.className='notes-float';document.body.appendChild(layer);
+  const glyphs=['♪','♫','♩','♬'];let last=window.scrollY,acc=0;
+  const spawn=()=>{
+    const n=document.createElement('span');n.className='note-f';n.textContent=glyphs[Math.random()*glyphs.length|0];
+    n.style.left=(Math.random()*100)+'vw';n.style.bottom='-40px';
+    n.style.fontSize=(.9+Math.random()*1.5).toFixed(2)+'rem';
+    const drift=(-50+Math.random()*100)|0;
+    const rise=(innerHeight*.55+Math.random()*innerHeight*.5)|0;
+    const rot=(-40+Math.random()*80)|0,dur=2600+Math.random()*2000;
+    layer.appendChild(n);
+    n.animate([{transform:'translate(0,0) rotate(0)',opacity:0},
+               {opacity:.75,offset:.18},
+               {transform:`translate(${drift}px,-${rise}px) rotate(${rot}deg)`,opacity:0}],
+              {duration:dur,easing:'cubic-bezier(.37,0,.25,1)'}).onfinish=()=>n.remove();
+  };
+  addEventListener('scroll',()=>{acc+=Math.abs(window.scrollY-last);last=window.scrollY;
+    if(acc>150){acc=0;spawn();}},{passive:true});
+})();
+
+/* ===== Year ===== */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
